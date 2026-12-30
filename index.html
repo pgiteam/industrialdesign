@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four everyday products | Rachael O. Afolabi</title>
+<meta name="description" content="Four everyday products shown as interactive 3D models: a desk organizer, a tote bag, a water bottle and a motion night light, with the design thinking behind each.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* Each product section sets --bg (ground), --ink (text), --soft (quiet text), --hot (accent) and --on (text on accent). */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0f4a4a;color:#f3f7f2;font:17px/1.55 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,42px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.015em}
+h3{font-size:18px;margin:22px 0 2px;font-weight:700;color:var(--hot)}
+p{margin:0}
+button{font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:transparent;border:1.5px solid currentColor;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+button:disabled{opacity:.45;cursor:default}
+button.main,button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on)}
+:focus-visible{outline:3px solid var(--ink,#fff);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:1240px;margin:auto;padding:34px 28px 10px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.top p{color:#c3dbd5;margin-top:8px}
+.top .by{color:#ffb38f;font-weight:700;margin:0 0 6px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav a{color:#fff;text-underline-offset:5px;padding:10px 0;font-weight:500}
+.item{background:var(--bg);color:var(--ink)}
+.in{max-width:1240px;margin:auto;padding:36px 28px 56px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 52px;align-items:center}
+.item:nth-of-type(even) .in{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.item:nth-of-type(even) .show{order:2}
+.view{position:relative;height:min(64vh,580px);min-height:400px}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.view canvas:active{cursor:grabbing}
+.view .msg{position:absolute;inset:45% 0 auto;text-align:center;color:var(--soft)}
+.lead{font-size:20px;line-height:1.4;margin-top:10px}
+.next{margin-top:22px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent);color:var(--soft);font-size:16px}
+.play{display:grid;gap:12px;margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 24px}
+.f{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:15px}
+.f input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--hot)}
+.f output{font-variant-numeric:tabular-nums;color:var(--soft)}
+.say{font-size:15px;color:var(--soft);min-height:1.5em}
+#organizer{--bg:#0f4a4a;--ink:#f3f7f2;--soft:#b9d3cd;--hot:#ffb38f;--on:#2b130a}
+#tote{--bg:#f4c430;--ink:#20180a;--soft:#4d3d10;--hot:#7c2413;--on:#fff}
+#bottle{--bg:#b5392a;--ink:#fff7f2;--soft:#ffe0d6;--hot:#ffd98a;--on:#2f1206}
+#light{--bg:#191a33;--ink:#f4f3ff;--soft:#c9c8e6;--hot:#ffcf7a;--on:#2b1b02;transition:background .5s}
+footer{background:#101122;color:#c9c8e6;font-size:15px}
+footer>div{max-width:1240px;margin:auto;padding:44px 28px 40px;display:grid;gap:14px}
+footer h2{font-size:28px;color:#f4f3ff}
+footer .bio{font-size:18px;color:#f4f3ff;max-width:44em}
+footer a{color:#ffcf7a;text-underline-offset:4px;display:inline-block;padding:8px 0;margin-right:22px;font-weight:500}
+@media(max-width:800px){.in,.item:nth-of-type(even) .in{grid-template-columns:minmax(0,1fr);padding:24px 18px 44px}.item:nth-of-type(even) .show{order:0}.top{padding:24px 18px 4px}footer>div{padding:34px 18px 32px}.view{height:52vh;min-height:360px}}
+</style>
+
+<header class="top">
+  <div><p class="by">Rachael O. Afolabi</p><h1>Four everyday products</h1><p>Each model is live. Drag to turn it, then try the controls.</p></div>
+  <nav aria-label="Products"><a href="#organizer">Desk organizer</a><a href="#tote">Tote bag</a><a href="#bottle">Water bottle</a><a href="#light">Night light</a></nav>
+</header>
+
+<main>
+<section class="item" id="organizer"><div class="in">
+  <div class="show">
+    <div class="view" id="v-organizer"><p class="msg">Loading the model…</p></div>
+    <div class="play">
+      <div class="row"><button class="main" id="pencil">Drop a pencil</button><button class="main" id="clip">Drop a clip</button><button id="empty">Empty it</button></div>
+      <div class="sizes" id="s-organizer"></div>
+    </div>
+  </div>
+  <div>
+    <h2>Desk organizer</h2>
+    <p class="lead">A tall cup and a low tray, joined by one sweeping edge.</p>
+    <h3>Why it’s shaped this way</h3>
+    <p>Pens need height to stand up. Clips need a shallow place where fingers can reach them. Many organizers solve this with separate boxes. Here the edge drops from one height to the other, so the shape itself shows where each thing goes.</p>
+    <h3>How it was built</h3>
+    <p>It was modeled in CAD as a single solid for 3D printing, sized to stand on its base and print without supports. This version is redrawn in code from the same dimensions: one outline, two hollows and one curve for the rim.</p>
+    <p class="next">Next to solve: the cup is lower on the tray side, so long pencils lean. A higher rim or a narrower cup should hold them straighter.</p>
+  </div>
+</div></section>
+
+<section class="item" id="tote"><div class="in">
+  <div class="show">
+    <div class="view" id="v-tote"><p class="msg">Loading the model…</p></div>
+    <div class="play">
+      <div class="sizes" id="s-tote"></div>
+      <div class="row" id="cloth"></div>
+    </div>
+  </div>
+  <div>
+    <h2>Boxed tote</h2>
+    <p class="lead">A flat pattern that folds into a bag with a floor.</p>
+    <h3>Why it’s shaped this way</h3>
+    <p>A flat tote slumps, and everything slides to the bottom seam. Cutting a square from each lower corner lets the same two panels form a base 100 mm deep. The bag gains a floor without gaining a pattern piece.</p>
+    <h3>How it was built</h3>
+    <p>It was drafted as a full-size sewing pattern: two body panels, two handles and one pocket, all with straight edges. Straight edges waste less cloth and are easier to sew. The slider folds the panels along the same lines you would sew.</p>
+    <p class="next">Next to solve: sew it in canvas, load it, and see whether the handle ends need reinforcing.</p>
+  </div>
+</div></section>
+
+<section class="item" id="bottle"><div class="in">
+  <div class="show">
+    <div class="view" id="v-bottle"><p class="msg">Loading the model…</p></div>
+    <div class="play">
+      <div class="row"><button class="main" id="cap">Lift the cap</button><p class="say" id="holds" aria-live="polite"></p></div>
+      <div class="sizes" id="s-bottle"></div>
+    </div>
+  </div>
+  <div>
+    <h2>Water bottle</h2>
+    <p class="lead">The waist is the handle.</p>
+    <h3>Why it’s shaped this way</h3>
+    <p>A straight cylinder gives a wet hand nothing to hold. Narrowing the middle puts a resting place where the hand already goes, and the wider base keeps it steady. The loop is for carrying, so the cap has two jobs.</p>
+    <h3>How it was built</h3>
+    <p>The body is one curved line spun around a center axis, like clay on a wheel. Moving the grip slider redraws that line. The capacity updates too, because every millimeter off the waist is water lost.</p>
+    <p class="next">Next to solve: compare three grip sizes in foam with small and large hands before choosing one.</p>
+  </div>
+</div></section>
+
+<section class="item" id="light"><div class="in">
+  <div class="show">
+    <div class="view" id="v-light"><p class="msg">Loading the model…</p></div>
+    <div class="play">
+      <div class="row"><button class="main" id="walk">Walk past</button><p class="say" id="status" aria-live="polite"></p></div>
+      <div class="sizes" id="s-light"></div>
+    </div>
+  </div>
+  <div>
+    <h2>Motion night light</h2>
+    <p class="lead">Light when you need it, and no switch to find in the dark.</p>
+    <h3>Why it works this way</h3>
+    <p>At night the hard part is finding the switch. This one looks for two things: a dark room and someone moving. It fades up gently, because sudden light hurts eyes that have adjusted to the dark, then turns itself off.</p>
+    <h3>How it was built</h3>
+    <p>The behavior was written for an Arduino with a motion sensor, a light sensor and one LED. The lamp here follows the same rules, with a shorter wait. The housing is a concept, sized to leave room for the board.</p>
+    <p class="next">Next to solve: wire the prototype, then find out how long the light should stay on for a real walk down the hall.</p>
+  </div>
+</div></section>
+</main>
+<footer><div>
+  <h2>Rachael O. Afolabi</h2>
+  <p><a href="mailto:rachaelpipi@gmail.com">rachaelpipi@gmail.com</a></p>
+  <p>These design concepts explore problem solving and design thinking through everyday products. Each one starts with a practical need and answers it through shape, proportion and behavior. The interactive models show how each idea looks and works, and haven’t been tested as finished products.</p>
+</div></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z);
+const mix = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+/* ================= Shared: one viewer per product ================= */
+// Sizes are in millimeters and z points up. `wide` and `tall` tell the camera how much to fit.
+function viewer(id, { wide, tall, look = tall / 2, from = [.52, -.72, .42], shade = .3 }) {
+  const box = $(id), msg = box.querySelector('.msg');
+  let gl;
+  try { gl = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+  catch { msg.textContent = 'This browser can’t show 3D. Try a current version of Chrome, Safari, Edge or Firefox.'; return null; }
+  gl.setPixelRatio(Math.min(devicePixelRatio, 2));
+  gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
+  gl.domElement.setAttribute('role', 'img');
+  gl.domElement.setAttribute('aria-label', '3D model: ' + box.closest('section').querySelector('h2').textContent);
+  msg.remove(); box.prepend(gl.domElement);
+
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 10, 12000), S = Math.max(wide, tall);
+  camera.up.set(0, 0, 1);
+  const orbit = new OrbitControls(camera, gl.domElement);
+  Object.assign(orbit, { enablePan: false, enableZoom: false, enableDamping: !calm, minPolarAngle: .15, maxPolarAngle: 1.52 });
+  orbit.target.set(0, 0, look);
+  const sky = new THREE.HemisphereLight('#ffffff', '#8a8f8c', 1.8), sun = new THREE.DirectionalLight('#fff3e4', 2.5);
+  sun.position.set(-.9 * S, -1 * S, 2.7 * S); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.normalBias = S / 400;
+  Object.assign(sun.shadow.camera, { left: -1.2 * S, right: 1.2 * S, top: 1.2 * S, bottom: -1.2 * S, near: S * .1, far: S * 5 });
+  const table = new THREE.Mesh(new THREE.CircleGeometry(S * 4, 48), new THREE.ShadowMaterial({ opacity: shade }));
+  table.receiveShadow = true; scene.add(sky, sun, table);
+
+  const me = { scene, sky, sun, table, tick: null, dirty: true, draw() { me.dirty = true; } };
+  const fit = first => {
+    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+    gl.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    const k = 2 * Math.tan(camera.fov * PI / 360), far = Math.max(tall * 1.2 / k, wide * 1.12 / (k * camera.aspect)) + wide * .25;
+    const dir = first ? V(...from) : camera.position.clone().sub(orbit.target);
+    camera.position.copy(orbit.target).addScaledVector(dir.normalize(), far); orbit.update(); me.draw();
+  };
+  fit(true); orbit.addEventListener('change', me.draw);
+  const size = new ResizeObserver(() => fit()); size.observe(box);
+  // Only draw while the product is on screen, and only when something changed.
+  const seen = new IntersectionObserver(([e]) => { gl.setAnimationLoop(e.isIntersecting ? frame : null); if (e.isIntersecting) me.enter?.(); }, { threshold: .15 });
+  seen.observe(box);
+  function frame(now) { orbit.update(); if (me.tick?.(now)) me.draw(); if (me.dirty) { me.dirty = false; gl.render(scene, camera); } }
+  return me;
+}
+// Labeled sliders: [key, label, min, max, step, unit]
+function sliders(id, rows, state, change) {
+  $(id).innerHTML = rows.map(([k, t, a, b, s]) => `<div class="f"><label for="${id}-${k}">${t}</label><output id="${id}-${k}-o"></output><input type="range" id="${id}-${k}" min="${a}" max="${b}" step="${s}"></div>`).join('');
+  for (const [k, , , , , unit] of rows) {
+    const i = $(id + '-' + k), o = $(id + '-' + k + '-o'), say = () => o.textContent = state[k] + unit;
+    i.value = state[k]; say(); i.addEventListener('input', () => { state[k] = +i.value; say(); change(); });
+  }
+}
+const matte = (color, more) => new THREE.MeshStandardMaterial({ color, roughness: .62, ...more });
+const solid = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; return m; };
+const shape = (pos, idx, uv) => {
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  if (uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+};
+// Spin a profile of [radius, height] points around the z axis.
+const spin = pts => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 96).rotateX(PI / 2);
+const smooth = (pts, n = 90) => new THREE.CatmullRomCurve3(pts.map(p => V(p[0], p[1], 0)), false, 'centripetal').getPoints(n).map(p => [Math.max(0, p.x), p.y]);
+
+/* ================= 1. Desk organizer ================= */
+{
+  const size = { length: 190, width: 84, cup: 96, tray: 26, wall: 3, floor: 3 };
+  // Height of the rim at any x: flat over the cup, then one smooth curve down to the tray.
+  const rimCurve = s => {
+    const r = s.width / 2, ex = s.length / 2 - r, d = s.cup - s.tray;
+    const X = [-ex, -ex + .32 * s.length, -ex + .52 * s.length, ex + r / 2], Y = [s.cup, s.tray + .62 * d, s.tray + .12 * d, s.tray];
+    const h = [0, 1, 2].map(i => X[i + 1] - X[i]), k = h.map((v, i) => (Y[i + 1] - Y[i]) / v), m = [0, 0, 0, 0];
+    for (const i of [1, 2]) { const a = 2 * h[i] + h[i - 1], b = h[i] + 2 * h[i - 1]; m[i] = (a + b) / (a / k[i - 1] + b / k[i]); }
+    return x => {
+      if (x <= X[0]) return Y[0]; if (x >= X[3]) return Y[3];
+      const i = x < X[1] ? 0 : x < X[2] ? 1 : 2, t = (x - X[i]) / h[i], u = 1 - t;
+      return (1 + 2 * t) * u * u * Y[i] + t * u * u * h[i] * m[i] + t * t * (3 - 2 * t) * Y[i + 1] - t * t * u * h[i] * m[i + 1];
+    };
+  };
+  // Outlines are lists of [x, y, outward normal x, outward normal y], counterclockwise.
+  const arc = (cx, cy, r, a, b, sign = 1) => {
+    const n = Math.max(6, Math.ceil(Math.abs(b - a) * r / 1.2));
+    return Array.from({ length: n }, (_, i) => { const t = a + (b - a) * i / n; return [cx + r * Math.cos(t), cy + r * Math.sin(t), sign * Math.cos(t), sign * Math.sin(t)]; });
+  };
+  const side = (x0, x1, y) => { const n = Math.max(2, Math.ceil(Math.abs(x1 - x0) / 1.5)); return Array.from({ length: n }, (_, i) => [x0 + (x1 - x0) * i / n, y, 0, Math.sign(y)]); };
+  const outlines = s => {
+    const r = s.width / 2, ri = r - s.wall, ex = s.length / 2 - r, f = 4;
+    const outer = [...arc(ex, 0, r, -PI / 2, PI / 2), ...side(ex, -ex, r), ...arc(-ex, 0, r, PI / 2, 1.5 * PI), ...side(-ex, ex, -r)];
+    const cup = arc(-ex, 0, ri, 0, 2 * PI);
+    const fy = ri - f, fx = -ex + Math.sqrt((r + f) ** 2 - fy * fy), a = Math.atan2(fy, fx + ex); // rounded tray corners
+    const tray = [...arc(ex, 0, ri, -PI / 2, PI / 2), ...side(ex, fx, ri), ...arc(fx, fy, f, PI / 2, PI + a), ...arc(-ex, 0, r, a, -a, -1), ...arc(fx, -fy, f, PI - a, 1.5 * PI), ...side(fx, ex, -ri)];
+    return { outer, cup, tray, r, ri, ex, fx };
+  };
+  // Join a stack of matching rings into one smooth surface.
+  const skin = (rings, flip) => {
+    const n = rings[0].length, idx = [];
+    for (let k = 0; k < rings.length - 1; k++) for (let i = 0; i < n; i++) { const a = k * n + i, b = k * n + (i + 1) % n, c = a + n, d = b + n; flip ? idx.push(a, c, b, b, c, d) : idx.push(a, b, c, b, d, c); }
+    return shape(rings.flat(2), idx);
+  };
+  // Fill an outline, with optional holes, at a height that can change with x.
+  const fill = (loop, holes, z, flip) => {
+    const v = p => new THREE.Vector2(p[0], p[1]), tris = THREE.ShapeUtils.triangulateShape(loop.map(v), holes.map(h => h.map(v))), all = [...loop, ...holes.flat()];
+    const area = t => { const [a, b, c] = t.map(i => all[i]); return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); };
+    return shape(all.flatMap(p => [p[0], p[1], z(p[0])]), tris.flatMap(t => (area(t) > 0) === !flip ? t : [t[0], t[2], t[1]]));
+  };
+  const inset = (loop, d) => loop.map(p => [p[0] - d * p[2], p[1] - d * p[3], p[2], p[3]]);
+  const at = (loop, z) => loop.map(p => [p[0], p[1], typeof z === 'function' ? z(p[0]) : z]);
+  const hollow = (loop, cove, floor, rim) => {
+    const rings = [];
+    for (let i = 8; i >= 0; i--) { const t = i / 8 * PI / 2; rings.push(at(inset(loop, cove * (1 - Math.cos(t))), floor + cove * (1 - Math.sin(t)))); }
+    return [skin([...rings, at(loop, rim)], true), fill(inset(loop, cove), [], () => floor)];
+  };
+  const parts = s => {
+    const o = outlines(s), rim = rimCurve(s), foot = inset(o.outer, 1);
+    return [skin([at(foot, 0), at(o.outer, 1)]), skin([at(o.outer, 1), at(o.outer, rim)]), fill(foot, [], () => 0, true),
+      fill(o.outer, [o.cup.slice().reverse(), o.tray.slice().reverse()], rim), ...hollow(o.cup, 3, s.floor, rim), ...hollow(o.tray, 3.5, s.floor, rim)];
+  };
+
+  const v = viewer('v-organizer', { wide: 235, tall: 190, look: 68 });
+  if (v) {
+    const plastic = matte('#d9603b'), body = new THREE.Group(), things = new THREE.Group(), moving = []; v.scene.add(body, things);
+    const pencil = c => {
+      const g = new THREE.Group(), add = (geo, m, z) => { const k = solid(geo.rotateX(PI / 2), m); k.position.z = z; g.add(k); };
+      add(new THREE.CylinderGeometry(3.4, 3.4, 9, 20), matte('#e98a94'), 4.5);
+      add(new THREE.CylinderGeometry(3.6, 3.6, 8, 20), matte('#c9ccd0', { metalness: .8, roughness: .3 }), 13);
+      add(new THREE.CylinderGeometry(3.6, 3.6, 126, 6), matte(c, { flatShading: true }), 80);
+      add(new THREE.CylinderGeometry(1, 3.5, 12, 20), matte('#e8c79a'), 149);
+      add(new THREE.CylinderGeometry(.1, 1, 4, 12), matte('#2d2d31'), 157);
+      return g;
+    };
+    const wire = [[9, 3.4], [-10, 3.4], [-13.4, 0], [-10, -3.4], [11, -3.4], [15, .6], [11, 4.6], [-6, 4.6]].map(([x, y]) => V(x, y, 0));
+    const clipGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wire, false, 'catmullrom', .35), 90, .55, 8);
+    const PENCILS = [['#f2c230', 0], ['#3d7fc1', 11], ['#c8452f', -11], ['#3f9a63', 21], ['#7a55a3', -21]];
+    const CLIPS = [[.35, .1, .4], [.62, -.3, 1.9], [.78, .28, 2.8], [.5, .42, .1], [.88, -.12, 1.1], [.3, -.4, 2.4], [.68, .02, .8], [.46, -.15, 2.1]];
+    let nP = 0, nC = 0;
+    // Where things come to rest: a pencil's foot sits against one side of the cup and it leans on the opposite rim.
+    const rest = o => {
+      const { ri, ex, fx } = outlines(size), rim = rimCurve(size), u = o.userData;
+      if (u.lane !== undefined) {
+        const half = Math.sqrt((ri - 4.5) ** 2 - u.lane ** 2), c = Math.cos(2.55), s = Math.sin(2.55), p = t => V(-ex + t * c - u.lane * s, t * s + u.lane * c, 0);
+        const foot = p(-half).setZ(size.floor + 3), top = p(half); top.z = rim(top.x) - 1; const dir = top.sub(foot).normalize();
+        o.quaternion.setFromUnitVectors(V(0, 0, 1), dir); u.home = foot; u.from = dir.clone().multiplyScalar(150);
+      } else {
+        const x0 = Math.max(fx, -ex + ri + size.wall) + 16, x1 = ex + ri - 20, [a, b, t] = u.spot;
+        o.rotation.z = t; u.home = V(mix(x0, x1, a), b * (ri - 16) * 1.5, size.floor + .7 + u.i * .35); u.from = V(0, 0, 130);
+      }
+      o.position.copy(u.home);
+    };
+    const count = () => { $('pencil').disabled = nP >= PENCILS.length; $('clip').disabled = nC >= CLIPS.length; $('empty').disabled = !(nP + nC); };
+    const drop = (o, quiet) => {
+      o.castShadow = true; rest(o); things.add(o);
+      if (!quiet && !calm) { o.userData.t0 = performance.now(); moving.push(o); o.position.add(o.userData.from); } count(); v.draw();
+    };
+    const addPencil = q => { const [c, lane] = PENCILS[nP++], o = pencil(c); o.userData = { lane }; drop(o, q); };
+    const addClip = q => { const o = solid(clipGeo, matte('#dfe4e8', { metalness: .85, roughness: .28 })); o.userData = { spot: CLIPS[nC], i: nC++ }; drop(o, q); };
+    const build = () => { body.children.forEach(m => m.geometry.dispose()); body.clear(); parts(size).forEach(g => body.add(solid(g, plastic))); moving.length = 0; things.children.forEach(rest); v.draw(); };
+    const bounce = t => { const n = 7.5625, d = 2.75; return t < 1 / d ? n * t * t : t < 2 / d ? n * (t -= 1.5 / d) * t + .75 : t < 2.5 / d ? n * (t -= 2.25 / d) * t + .9375 : n * (t -= 2.625 / d) * t + .984375; };
+    v.tick = now => {
+      const busy = moving.length;
+      for (let i = busy - 1; i >= 0; i--) { const o = moving[i], u = o.userData, t = clamp((now - u.t0) / 750); o.position.copy(u.home).addScaledVector(u.from, 1 - bounce(t)); if (t === 1) moving.splice(i, 1); }
+      return busy;
+    };
+    sliders('s-organizer', [['length', 'Length', 150, 240, 1, ' mm'], ['cup', 'Cup height', 80, 120, 1, ' mm'], ['tray', 'Tray height', 18, 40, 1, ' mm']], size, build);
+    $('pencil').onclick = () => addPencil(); $('clip').onclick = () => addClip();
+    $('empty').onclick = () => { things.clear(); moving.length = nP = nC = 0; count(); v.draw(); };
+    build(); addPencil(1); addPencil(1); for (let i = 0; i < 3; i++) addClip(1);
+  }
+}
+
+/* ================= 2. Boxed tote ================= */
+{
+  const v = viewer('v-tote', { wide: 560, tall: 700, look: 315, from: [.5, -.8, .3], shade: .22 });
+  if (v) {
+    // Finished bag: 280 wide, 100 deep, 400 tall, from panels cut 380 x 450 with a 50 mm square out of each lower corner.
+    const W = 280, C = 50, H = 400, state = { fold: 100 };
+    // An original repeat, drawn on a canvas, used as the printed cloth.
+    const tile = document.createElement('canvas'); tile.width = tile.height = 512;
+    const c = tile.getContext('2d'), dot = (x, y, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+    c.fillStyle = '#173f5f'; c.fillRect(0, 0, 512, 512);
+    for (const [x, y] of [[256, 256], [0, 0], [512, 0], [0, 512], [512, 512]]) {
+      for (let i = 0; i < 24; i++) { const a = i * PI / 12; dot(x + 168 * Math.cos(a), y + 168 * Math.sin(a), 11, i % 2 ? '#f6efe0' : '#e9602c'); }
+      dot(x, y, 138, '#f6efe0'); dot(x, y, 118, '#e9602c'); dot(x, y, 84, '#173f5f'); dot(x, y, 58, '#f6efe0'); dot(x, y, 34, '#e9602c');
+    }
+    const print = new THREE.CanvasTexture(tile); print.wrapS = print.wrapT = THREE.RepeatWrapping; print.colorSpace = THREE.SRGBColorSpace; print.anisotropy = 8;
+    const CLOTH = [['Circle print', '#ffffff', print, '#e9602c'], ['Plain canvas', '#efe4cc', null, '#8a5a34'], ['Navy', '#22406b', null, '#d9b26a']];
+    const cloth = matte('#fff', { side: THREE.DoubleSide, roughness: .9, shadowSide: THREE.DoubleSide }), trim = matte('#fff', { side: THREE.DoubleSide, roughness: .85 });
+    const bag = new THREE.Group(); v.scene.add(bag);
+
+    // A grid of cloth from pattern coordinates (u across, v up). `place` puts each point in space.
+    const sheet = (u0, u1, v0, v1, place, mat) => {
+      const nu = 12, nv = 12, pos = [], uv = [], idx = [];
+      for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const u = mix(u0, u1, i / nu), w = mix(v0, v1, j / nv); pos.push(...place(u, w)); uv.push(u / 150, w / 150); }
+      for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i; idx.push(a, a + 1, a + nu + 1, a + 1, a + nu + 2, a + nu + 1); }
+      bag.add(solid(shape(pos, idx, uv), mat));
+    };
+    const build = () => {
+      bag.children.forEach(m => m.geometry.dispose()); bag.clear();
+      const f = state.fold / 100, a = clamp(f / .65) * PI / 2, gap = mix(120, 0, clamp((f - .35) / .65)), out = mix(70, 1.5, clamp((f - .5) / .5));
+      for (const face of [-1, 1]) {
+        // Fold the sides and the bottom back by the same angle. The missing corners let them meet.
+        const place = (u, w, proud = 0) => {
+          const over = Math.max(0, Math.abs(u) - W / 2), under = Math.max(0, C - w);
+          const x = Math.sign(u) * (Math.min(Math.abs(u), W / 2) + over * Math.cos(a)), back = (over + under) * Math.sin(a) - proud;
+          return [x, face * (C + gap - back), Math.max(w, C) - C + C * Math.cos(a) - under * Math.cos(a)];
+        };
+        sheet(-W / 2, W / 2, C, C + H, place, cloth); sheet(-W / 2 - C, -W / 2, C, C + H, place, cloth); sheet(W / 2, W / 2 + C, C, C + H, place, cloth); sheet(-W / 2, W / 2, 0, C, place, cloth);
+        if (face < 0) sheet(-100, 100, 170, 350, (u, w) => place(u, w, out), trim);
+        // The handle: a 30 x 600 mm strip, sewn 75 mm either side of center.
+        const R = 75, leg = (600 - PI * R) / 2, pos = [], idx = [], n = 80, z0 = H - 15 + C * Math.cos(a), y = face * (C + gap + 2);
+        for (let i = 0; i <= n; i++) {
+          const s = 600 * i / n, bend = clamp((s - leg) / (PI * R)) * PI, rise = s < leg ? s : s > 600 - leg ? 600 - s : leg;
+          for (const r of [R - 15, R + 15]) pos.push(r * Math.cos(bend), y, z0 + rise + r * Math.sin(bend));
+          if (i < n) { const q = i * 2; idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); }
+        }
+        bag.add(solid(shape(pos, idx), trim));
+      }
+      v.draw();
+    };
+    const dress = i => { const [, base, map, t] = CLOTH[i]; cloth.color.set(base); cloth.map = map; cloth.needsUpdate = true; trim.color.set(t); [...$('cloth').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j)); v.draw(); };
+    $('cloth').innerHTML = CLOTH.map(([n]) => `<button>${n}</button>`).join('');
+    [...$('cloth').children].forEach((b, i) => b.onclick = () => dress(i));
+    sliders('s-tote', [['fold', 'Flat pattern to finished bag', 0, 100, 1, '% folded']], state, build);
+    dress(0); build();
+  }
+}
+
+/* ================= 3. Water bottle ================= */
+{
+  const v = viewer('v-bottle', { wide: 150, tall: 290, look: 124, from: [.5, -.8, .28] });
+  if (v) {
+    const size = { grip: 62, height: 195 }, blue = matte('#1f5f7a', { roughness: .38 }), pale = matte('#f3ead9', { roughness: .5 }), dark = matte('#20303a', { roughness: .7 });
+    const body = new THREE.Group(), cap = new THREE.Group(); v.scene.add(body, cap);
+    const lid = solid(spin([[0, 0], [25, 0], ...smooth([[27, 2], [27.5, 13], [27, 21], [22, 26]], 24), [0, 26.5]]), pale), P = new THREE.CurvePath();
+    P.add(new THREE.LineCurve3(V(-17, 0, 22), V(-17, 0, 36)));
+    P.add(new THREE.CatmullRomCurve3(Array.from({ length: 13 }, (_, i) => { const a = PI - i * PI / 12; return V(17 * Math.cos(a), 0, 36 + 17 * Math.sin(a)); })));
+    P.add(new THREE.LineCurve3(V(17, 0, 36), V(17, 0, 22)));
+    const loop = solid(new THREE.TubeGeometry(P, 80, 3.6, 14), dark); loop.scale.y = 1.7; cap.add(lid, loop);
+    let lift = 0, goal = 0;
+    const seat = () => { const e = lift * lift * (3 - 2 * lift); cap.position.set(46 * e, 0, size.height + 1 + 42 * e); cap.rotation.y = .5 * e; };
+    const build = () => {
+      body.children.forEach(m => m.geometry.dispose()); body.clear();
+      const h = size.height, g = size.grip / 2, line = smooth([[30, 0], [36, 7], [37.5, h * .2], [g, h * .52], [35, h * .8], [32, h * .92], [24, h]]);
+      body.add(solid(spin([[0, 0], ...line]), blue), solid(spin([[24, h], [21, h + 1], [21, h + 14], [18.5, h + 14], [18.5, h - 20]]), new THREE.MeshStandardMaterial({ color: '#f3ead9', roughness: .5, side: THREE.DoubleSide })));
+      let ml = 0; for (let i = 1; i < line.length; i++) ml += PI * ((line[i][0] + line[i - 1][0]) / 2 - 2) ** 2 * (line[i][1] - line[i - 1][1]) / 1000;
+      $('holds').textContent = `Holds about ${Math.round(ml / 10) * 10} ml, with 2 mm walls`; seat(); v.draw();
+    };
+    v.tick = () => { if (lift === goal) return false; lift = calm ? goal : goal > lift ? Math.min(goal, lift + .035) : Math.max(goal, lift - .035); seat(); return true; };
+    $('cap').onclick = e => { goal = 1 - goal; e.target.textContent = goal ? 'Close the cap' : 'Lift the cap'; };
+    sliders('s-bottle', [['grip', 'Grip width', 48, 74, 1, ' mm'], ['height', 'Body height', 160, 220, 1, ' mm']], size, build); build();
+  }
+}
+
+/* ================= 4. Motion night light ================= */
+{
+  const v = viewer('v-light', { wide: 270, tall: 190, look: 46, from: [.42, -.85, .36], shade: .4 });
+  if (v) {
+    // The same three settings as the Arduino sketch, with a shorter hold for the page.
+    const DARK_BELOW = 30, HOLD_MS = 4000, FADE_MS = 1500, room = { light: 10 };
+    const shell = matte('#e9e4da', { roughness: .7, emissive: '#6b3d14', emissiveIntensity: 0 }), glow = new THREE.MeshStandardMaterial({ color: '#fff6e6', roughness: .45, emissive: '#ffb347', emissiveIntensity: 0 });
+    const lamp = new THREE.Group(); v.scene.add(lamp);
+    lamp.add(solid(spin([[0, 0], [48, 0], ...smooth([[50, 1.5], [52, 8], [52, 32], [51, 38]], 20), [48, 40], [0, 40]]), shell));
+    const dome = new THREE.Mesh(spin([[0, 41], [47, 41], ...smooth([[49, 42.5], [50, 60], [46, 82], [34, 99], [17, 107], [0, 109]], 60)]), glow); lamp.add(dome);
+    const eye = solid(new THREE.SphereGeometry(11.5, 32, 20), matte('#ffffff', { roughness: .3 })); eye.position.set(0, -49, 20); eye.scale.y = .8; lamp.add(eye);
+    const ring = solid(new THREE.TorusGeometry(12.5, 1.4, 12, 48).rotateX(PI / 2), matte('#2a2c44')); ring.position.set(0, -50.5, 20); lamp.add(ring);
+    const pip = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 2, 24), matte('#2a2c44', { roughness: .25 })); pip.position.set(27, -44.6, 20); pip.rotation.z = .54; lamp.add(pip);
+    const cord = new THREE.CatmullRomCurve3([V(0, 50, 8), V(6, 72, 4), V(40, 92, 2.2), V(95, 84, 2.2), V(190, 120, 2.2)]); lamp.add(solid(new THREE.TubeGeometry(cord, 80, 2.2, 10), matte('#d8d4ca')));
+    lamp.rotation.z = .3;
+    const pool = document.createElement('canvas'); pool.width = pool.height = 256;
+    const c = pool.getContext('2d'), g = c.createRadialGradient(128, 128, 20, 128, 128, 128); g.addColorStop(0, 'rgba(255,190,100,.75)'); g.addColorStop(.45, 'rgba(255,170,80,.2)'); g.addColorStop(.96, 'rgba(255,160,70,0)'); c.fillStyle = g; c.fillRect(0, 0, 256, 256);
+    const spill = new THREE.Mesh(new THREE.PlaneGeometry(290, 290), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pool), transparent: true, opacity: 0, depthWrite: false })); spill.position.z = .4; v.scene.add(spill);
+
+    let level = 0, lit = false, last = 0, before = 0, met = false;
+    const say = t => { if ($('status').textContent !== t) $('status').textContent = t; };
+    const ground = [new THREE.Color('#14152b'), new THREE.Color('#4d5596')];
+    const look = () => {
+      const r = room.light / 100;
+      v.sky.intensity = mix(.22, 2, r); v.sun.intensity = mix(.12, 2.2, r);
+      glow.emissiveIntensity = level * 1.05; shell.emissiveIntensity = level * (1 - r); spill.material.opacity = level * mix(.95, .25, r);
+      $('light').style.setProperty('--bg', '#' + ground[0].clone().lerp(ground[1], r).getHexString()); v.draw();
+    };
+    const move = () => {
+      if (lit || room.light < DARK_BELOW) { lit = true; last = performance.now(); say('Dark room, someone moving: it fades on.'); }
+      else say('The room is bright enough, so it stays off.');
+    };
+    v.tick = now => {
+      const dt = Math.min(100, now - before); before = now;
+      if (lit && now - last > HOLD_MS) { lit = false; say('No one moving: it fades off.'); }
+      const to = lit ? 1 : 0; if (level === to) return false;
+      level = calm ? to : to > level ? Math.min(1, level + dt / FADE_MS) : Math.max(0, level - dt / FADE_MS); look(); return true;
+    };
+    v.enter = () => { if (!met) { met = true; move(); } };
+    $('walk').onclick = move;
+    sliders('s-light', [['light', 'Room light', 0, 100, 1, '%']], room, () => { look(); if (!lit) say(room.light < DARK_BELOW ? 'Dark enough. Walk past to turn it on.' : 'Too bright to need it.'); });
+    look();
+  }
+}
+</script>
+</body>
+</html>
