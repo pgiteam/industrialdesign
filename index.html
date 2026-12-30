@@ -9,7 +9,7 @@
 <style>
 /* Each product section sets --bg (ground), --ink (text), --soft (quiet text), --hot (accent) and --on (text on accent). */
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
 body{margin:0;background:#0f4a4a;color:#f3f7f2;font:17px/1.55 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
 h2{font-size:clamp(30px,3.6vw,42px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.015em}
@@ -28,8 +28,8 @@ button.main,button[aria-pressed=true]{background:var(--hot);border-color:var(--h
 .top{max-width:1240px;margin:auto;padding:34px 28px 10px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
 .top p{color:#c3dbd5;margin-top:8px}
 .top .by{color:#ffb38f;font-weight:700;margin:0 0 6px}
-nav{display:flex;flex-wrap:wrap;gap:4px 22px}
-nav a{color:#fff;text-underline-offset:5px;padding:10px 0;font-weight:500}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:0 28px;overflow-x:auto;white-space:nowrap;padding:4px max(28px,calc((100% - 1240px)/2 + 28px));background:#0f4a4a;border-bottom:1px solid rgba(255,255,255,.25)}
+nav a{flex:none;color:#fff;text-underline-offset:5px;padding:10px 0;font-weight:500}
 .item{background:var(--bg);color:var(--ink)}
 .in{max-width:1240px;margin:auto;padding:36px 28px 56px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 52px;align-items:center}
 .item:nth-of-type(even) .in{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
@@ -39,7 +39,6 @@ nav a{color:#fff;text-underline-offset:5px;padding:10px 0;font-weight:500}
 .view canvas:active{cursor:grabbing}
 .view .msg{position:absolute;inset:45% 0 auto;text-align:center;color:var(--soft)}
 .lead{font-size:20px;line-height:1.4;margin-top:10px}
-.next{margin-top:22px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent);color:var(--soft);font-size:16px}
 .play{display:grid;gap:12px;margin-top:8px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 24px}
@@ -56,13 +55,13 @@ footer>div{max-width:1240px;margin:auto;padding:44px 28px 40px;display:grid;gap:
 footer h2{font-size:28px;color:#f4f3ff}
 footer .bio{font-size:18px;color:#f4f3ff;max-width:44em}
 footer a{color:#ffcf7a;text-underline-offset:4px;display:inline-block;padding:8px 0;margin-right:22px;font-weight:500}
-@media(max-width:800px){.in,.item:nth-of-type(even) .in{grid-template-columns:minmax(0,1fr);padding:24px 18px 44px}.item:nth-of-type(even) .show{order:0}.top{padding:24px 18px 4px}footer>div{padding:34px 18px 32px}.view{height:52vh;min-height:360px}}
+@media(max-width:800px){.in,.item:nth-of-type(even) .in{grid-template-columns:minmax(0,1fr);padding:24px 18px 44px}.item:nth-of-type(even) .show{order:0}.top{padding:24px 18px 4px}nav{gap:0 12px;justify-content:space-between;padding:4px 18px;font-size:14px}footer>div{padding:34px 18px 32px}.view{height:52vh;min-height:360px}}
 </style>
 
 <header class="top">
   <div><p class="by">Rachael O. Afolabi</p><h1>Four everyday products</h1><p>Each model is live. Drag to turn it, then try the controls.</p></div>
-  <nav aria-label="Products"><a href="#organizer">Desk organizer</a><a href="#tote">Tote bag</a><a href="#bottle">Water bottle</a><a href="#light">Night light</a></nav>
 </header>
+<nav aria-label="Products"><a href="#organizer">Desk organizer</a><a href="#tote">Tote bag</a><a href="#bottle">Water bottle</a><a href="#light">Night light</a></nav>
 
 <main>
 <section class="item" id="organizer"><div class="in">
@@ -80,7 +79,6 @@ footer a{color:#ffcf7a;text-underline-offset:4px;display:inline-block;padding:8p
     <p>Pens need height to stand up. Clips need a shallow place where fingers can reach them. Many organizers solve this with separate boxes. Here the edge drops from one height to the other, so the shape itself shows where each thing goes.</p>
     <h3>How it was built</h3>
     <p>It was modeled in CAD as a single solid for 3D printing, sized to stand on its base and print without supports. This version is redrawn in code from the same dimensions: one outline, two hollows and one curve for the rim.</p>
-    <p class="next">Next to solve: the cup is lower on the tray side, so long pencils lean. A higher rim or a narrower cup should hold them straighter.</p>
   </div>
 </div></section>
 
@@ -99,7 +97,6 @@ footer a{color:#ffcf7a;text-underline-offset:4px;display:inline-block;padding:8p
     <p>A flat tote slumps, and everything slides to the bottom seam. Cutting a square from each lower corner lets the same two panels form a base 100 mm deep. The bag gains a floor without gaining a pattern piece.</p>
     <h3>How it was built</h3>
     <p>It was drafted as a full-size sewing pattern: two body panels, two handles and one pocket, all with straight edges. Straight edges waste less cloth and are easier to sew. The slider folds the panels along the same lines you would sew.</p>
-    <p class="next">Next to solve: sew it in canvas, load it, and see whether the handle ends need reinforcing.</p>
   </div>
 </div></section>
 
@@ -118,7 +115,6 @@ footer a{color:#ffcf7a;text-underline-offset:4px;display:inline-block;padding:8p
     <p>A straight cylinder gives a wet hand nothing to hold. Narrowing the middle puts a resting place where the hand already goes, and the wider base keeps it steady. The loop is for carrying, so the cap has two jobs.</p>
     <h3>How it was built</h3>
     <p>The body is one curved line spun around a center axis, like clay on a wheel. Moving the grip slider redraws that line. The capacity updates too, because every millimeter off the waist is water lost.</p>
-    <p class="next">Next to solve: compare three grip sizes in foam with small and large hands before choosing one.</p>
   </div>
 </div></section>
 
@@ -137,7 +133,6 @@ footer a{color:#ffcf7a;text-underline-offset:4px;display:inline-block;padding:8p
     <p>At night the hard part is finding the switch. This one looks for two things: a dark room and someone moving. It fades up gently, because sudden light hurts eyes that have adjusted to the dark, then turns itself off.</p>
     <h3>How it was built</h3>
     <p>The behavior was written for an Arduino with a motion sensor, a light sensor and one LED. The lamp here follows the same rules, with a shorter wait. The housing is a concept, sized to leave room for the board.</p>
-    <p class="next">Next to solve: wire the prototype, then find out how long the light should stay on for a real walk down the hall.</p>
   </div>
 </div></section>
 </main>
